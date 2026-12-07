@@ -7,6 +7,8 @@ from os.path import abspath, basename, isfile
 from pathlib import Path
 from threading import Lock
 
+from loguru import logger
+
 from .oresat_file import OreSatFile
 
 
@@ -34,8 +36,9 @@ class OreSatFileCache:
             try:
                 oresat_file = OreSatFile(self._dir + f)
                 self._data.append(oresat_file)
-            except Exception:  # pylint: disable=W0718
-                remove(self._dir + f)  # invalid file name
+            except Exception as e:  # pylint: disable=W0718
+                logger.warning(f"removing file with invalid name: {f} for {e}")
+                # remove(self._dir + f)  # invalid file name
         self._data = sorted(self._data)
 
     def __len__(self) -> int:
