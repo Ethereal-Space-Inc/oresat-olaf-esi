@@ -331,7 +331,7 @@ def sdo_index(card: str, index: str) -> Response:
         return make_error_json("sdo only avaliable on c3.")
 
     try:
-        obj = app.node.od_db[idx]
+        obj = app.node.od_db[card][idx]
     except KeyError:
         index_name = f"0x{idx:X}" if isinstance(idx, int) else idx
         msg = f"no object at card {card},  index {index_name}"
